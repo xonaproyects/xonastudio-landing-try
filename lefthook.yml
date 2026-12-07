@@ -1,0 +1,18 @@
+# Se invocan los binarios locales directo: npx/npm-run agregan ~40s de
+# resolución por corrida (medido), el binario arranca en menos de 1s.
+# pre-commit: Prettier sobre los archivos staged (se arregla y se re-stagea).
+pre-commit:
+  commands:
+    format:
+      glob: '*.{ts,tsx,js,jsx,css,json,md}'
+      run: node_modules/.bin/prettier --write {staged_files}
+      stage_fixed: true
+    # Regla de diseño: ningún indicador de foco (anillo, outline, borde/sombra).
+    no-focus:
+      glob: '*.{ts,tsx,js,jsx,css,html}'
+      run: node scripts/check-no-focus.mjs {staged_files}
+
+pre-push:
+  commands:
+    type-check:
+      run: npm run type-check

@@ -1,0 +1,4 @@
+# Raíz según el idioma del navegador (cookie/Accept-Language), español por defecto.
+/  /en/  302!  Language=en
+/  /pt/  302!  Language=pt
+/  /es/  302!

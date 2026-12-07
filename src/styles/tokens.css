@@ -1,0 +1,247 @@
+/**
+ * @xonastudio/ui — Tokens de marca (fuente única de verdad).
+ * Importado por app, panel y web: import "@xonastudio/ui/styles.css"
+ * Solo define CSS vars + utilidades de marca; el @tailwind base/components/
+ * utilities y el `body` los pone cada app.
+ *
+ * Dirección visual (brain/contracts/design-system.md): moderno, orientado a
+ * IA, oscuro por defecto, bordes bien redondeados, superficies elevadas,
+ * acento en gradiente violeta→cian. Referencia de tono: davinci.ai.
+ * `.dark` es el default visual de la plataforma; `:root` (claro) queda
+ * coherente para el theme switch, con el mismo acento.
+ */
+
+:root {
+  --background: 240 20% 99%;
+  --foreground: 240 15% 12%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 240 15% 12%;
+
+  --surface: 0 0% 100%;
+  --surface-foreground: 240 15% 12%;
+  --surface-elevated: 240 25% 97%;
+  --surface-elevated-foreground: 240 15% 12%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 240 15% 12%;
+
+  --muted: 240 15% 95%;
+  --muted-foreground: 240 8% 42%;
+
+  --accent: 255 90% 96%;
+  --accent-foreground: 255 60% 32%;
+
+  /* Acento de marca: violeta #7C5CFF -> cian #2EE6D6. */
+  --primary: 255 100% 69%;
+  --primary-foreground: 0 0% 100%;
+
+  --destructive: 0 75% 52%;
+  --destructive-foreground: 0 0% 100%;
+
+  --success: 160 70% 38%;
+  --success-foreground: 0 0% 100%;
+  --warning: 38 92% 50%;
+  --warning-foreground: 26 40% 12%;
+
+  --border: 240 20% 90%;
+  --input: 240 20% 90%;
+  --ring: 255 100% 69%;
+
+  /* Escala de radios: sm 10px, md 14px, lg 20px, xl 28px, pill 999px. */
+  --radius: 1rem;
+  --radius-sm: 0.625rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+  --radius-pill: 999px;
+
+  --brand: 255 100% 69%;
+  --brand-2: 172 74% 54%;
+
+  --grid-line: 255 90% 62%;
+  --grid-opacity: 0.06;
+
+  --sidebar-background: 240 25% 97%;
+  --sidebar-foreground: 240 15% 24%;
+  --sidebar-primary: 255 100% 69%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 250 60% 93%;
+  --sidebar-accent-foreground: 255 60% 32%;
+  --sidebar-border: 240 20% 90%;
+  --sidebar-ring: 255 100% 69%;
+}
+
+.dark {
+  /* Neutro, sin tinte (medido en davinci.ai 2026-09-23): fondo #000,
+     superficie #121212, superficie elevada #1C1C1C, texto #EEE. El único
+     color de la vista es el gradiente de marca en los CTA. */
+  --background: 0 0% 0%;
+  --foreground: 0 0% 93%;
+
+  --card: 0 0% 10%;
+  --card-foreground: 0 0% 93%;
+
+  --surface: 0 0% 7%;
+  --surface-foreground: 0 0% 93%;
+  --surface-elevated: 0 0% 11%;
+  --surface-elevated-foreground: 0 0% 93%;
+
+  --popover: 0 0% 9%;
+  --popover-foreground: 0 0% 93%;
+
+  --muted: 0 0% 12%;
+  --muted-foreground: 0 0% 60%;
+
+  --accent: 0 0% 15%;
+  --accent-foreground: 0 0% 96%;
+
+  --primary: 255 100% 69%;
+  --primary-foreground: 0 0% 100%;
+
+  --destructive: 0 68% 52%;
+  --destructive-foreground: 0 0% 96%;
+
+  --success: 160 65% 45%;
+  --success-foreground: 0 0% 100%;
+  --warning: 38 92% 55%;
+  --warning-foreground: 26 40% 10%;
+
+  /* Borde: equivalente plano de blanco al ~10% sobre negro
+     (`.glass` y `border-white/8` usan el blanco translúcido real cuando hace
+     falta ver a través). */
+  --border: 0 0% 14%;
+  --input: 0 0% 17%;
+  --ring: 255 100% 69%;
+
+  --brand: 255 100% 69%;
+  --brand-2: 172 74% 54%;
+
+  --grid-line: 255 90% 62%;
+  --grid-opacity: 0.16;
+
+  /* Panel del sidebar: rgba(19,19,19,.72) sobre negro. */
+  --sidebar-background: 0 0% 5.5%;
+  --sidebar-foreground: 0 0% 92%;
+  --sidebar-primary: 255 100% 69%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  /* Píldora activa estilo DaVinci: blanco al 10% sobre el panel. */
+  --sidebar-accent: 0 0% 15%;
+  --sidebar-accent-foreground: 0 0% 100%;
+  --sidebar-border: 0 0% 10%;
+  --sidebar-ring: 255 100% 69%;
+}
+
+/* ── Utilidades de marca (violeta -> cian) ── */
+.brand-gradient,
+.bg-brand-gradient {
+  background-image: linear-gradient(110deg, hsl(var(--brand)), hsl(var(--brand-2)));
+}
+.text-brand-gradient {
+  background-image: linear-gradient(110deg, hsl(var(--brand)), hsl(var(--brand-2)));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.btn-glow {
+  box-shadow: 0 0 24px -8px hsl(var(--brand) / 0.9);
+}
+.btn-glow:hover {
+  box-shadow: 0 0 36px -6px hsl(var(--brand) / 1);
+}
+/* Glow de marca reusable para cards/CTA (hover u opt-in vía prop `interactive`). */
+.glow-brand {
+  box-shadow:
+    0 0 0 1px hsl(var(--brand) / 0.25),
+    0 8px 30px -8px hsl(var(--brand) / 0.45);
+}
+.bg-grid-brand {
+  background-image:
+    linear-gradient(to right, hsl(var(--grid-line) / var(--grid-opacity)) 1px, transparent 1px),
+    linear-gradient(to bottom, hsl(var(--grid-line) / var(--grid-opacity)) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse 80% 65% at 50% 0%, #000 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 65% at 50% 0%, #000 40%, transparent 100%);
+}
+
+/* Superficie flotante "glass": blur + borde sutil, para composer/overlays/menús. */
+.glass {
+  background-color: hsl(var(--surface) / 0.72);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid hsl(var(--border) / 0.08);
+}
+
+/* Todo lo que pinta con el color primario (progress bars, badges, contadores,
+   avatares con inicial) lleva el degradado de marca, sin tocar cada
+   componente. Un elemento que quiera el color PLANO a propósito: `bg-none`. */
+.bg-primary {
+  background-image: linear-gradient(110deg, hsl(var(--brand)), hsl(var(--brand-2)));
+}
+
+/* ── Sin indicador de foco, en ningún componente ni estado (regla de diseño:
+   ni outline del navegador, ni anillo, ni cambio de borde/sombra). Va SIN
+   `@layer base`: este archivo se importa suelto, fuera del CSS que tiene
+   `@tailwind base`, y Tailwind v3 falla con un `@layer base` huérfano.
+   `!important` porque el preflight de Tailwind (`:-moz-focusring
+   { outline: auto }`) y las utilidades `focus-visible:*` se cargan después y
+   empatan o ganan en especificidad. Reglas separadas: un pseudo `-moz-`
+   dentro de una lista de selectores invalida la regla entera en Chrome/Safari.
+   El guardia es `scripts/check-no-focus.mjs`. */
+*:focus,
+*:focus-visible {
+  outline: none !important;
+}
+:-moz-focusring {
+  outline: none !important;
+}
+::-moz-focus-inner {
+  border: 0;
+}
+
+/* ── Scrollbar de marca, global (app/panel/web). WebKit + el estándar moderno
+   (scrollbar-width/color, Firefox y Chrome 121+). Finita y discreta. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--border)) transparent;
+}
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
+
+/* Loader de generación: celdas pixel que pulsan en desfase (Beautiful UI recipe). */
+@keyframes gen-pixel {
+  0%,
+  100% {
+    opacity: 0.22;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+.generation-loader-cell {
+  animation: gen-pixel 1.35s ease-in-out infinite;
+}
+
+/* ── Movimiento reducido: respeta la preferencia del SO (las animaciones de
+   entrada/stagger/pulse colapsan a cambios instantáneos). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

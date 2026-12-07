@@ -1,0 +1,103 @@
+{
+  "try": {
+    "meta": {
+      "title": "Make your first 3D video for free",
+      "description": "Paste a prompt into your Claude or ChatGPT connected to XonaStudio and get your 3D video from your phone."
+    },
+    "cta": "Try it free",
+    "hero": {
+      "titleLine1": "Make a 3D video",
+      "titleLine2": "like this,",
+      "titleAccent": "free",
+      "subtitle": "From your phone. Nothing to install. Your AI does it for you.",
+      "videoTitle": "Example video",
+      "eyebrow": "3D video with AI"
+    },
+    "steps": {
+      "title": "Three steps",
+      "one": {
+        "title": "Pick your AI",
+        "desc": "Use Claude or ChatGPT, whichever you already have."
+      },
+      "two": {
+        "title": "Connect XonaStudio",
+        "desc": "Just once: sign in and grant access."
+      },
+      "three": {
+        "title": "Paste the prompt",
+        "desc": "Paste it into your AI and wait for your video."
+      }
+    },
+    "prompt": {
+      "title": "Your prompt",
+      "copy": "Copy prompt",
+      "copied": "Copied",
+      "openClaude": "Open Claude",
+      "openChatgpt": "Open ChatGPT",
+      "orChat": "Or do it in the XonaStudio chat",
+      "subtitle": "Copy it and paste it into your AI. That is all."
+    },
+    "gallery": {
+      "title": "Videos made like this",
+      "subtitle": "Real reels made with XonaStudio. Hit play.",
+      "prev": "Previous",
+      "next": "Next"
+    },
+    "tools": {
+      "title": "Everything from your phone",
+      "desc": "Your AI uses them for you: you give it a full video editor.",
+      "items": {
+        "image": "Image generator",
+        "video": "Video generator",
+        "voice": "Voice and music generator",
+        "editor": "Video editor"
+      }
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "items": [
+        {
+          "q": "Is it free?",
+          "a": "Yes. Your account comes with welcome credits so you can try it."
+        },
+        {
+          "q": "Do I need to install anything?",
+          "a": "No. Everything works from the browser or your AI's app."
+        },
+        {
+          "q": "Does it work from my phone?",
+          "a": "Yes. You can do it all from your phone."
+        },
+        {
+          "q": "Does it work with free ChatGPT?",
+          "a": "ChatGPT connectors may require a paid plan. With Claude or the XonaStudio chat you don't need one."
+        },
+        {
+          "q": "Can I change the video?",
+          "a": "Yes. Ask your AI, or edit it yourself in the editor."
+        }
+      ]
+    },
+    "player": {
+      "play": "Play",
+      "replay": "Watch again",
+      "mute": "Mute",
+      "unmute": "Unmute",
+      "loading": "Loading",
+      "pause": "Pause",
+      "seek": "Video position",
+      "speed": "Speed",
+      "fullscreen": "Full screen",
+      "exitFullscreen": "Exit full screen",
+      "volume": "Volume"
+    },
+    "header": {
+      "badge": "Free"
+    },
+    "closing": {
+      "title": "Your turn",
+      "desc": "Copy the prompt, paste it and watch your AI make the video.",
+      "cta": "Copy my prompt"
+    }
+  }
+}

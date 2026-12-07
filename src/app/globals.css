@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Los tokens (:root / .dark) y las utilidades de marca (.bg-brand-gradient, etc.)
+     vienen de src/styles/tokens.css, importado en el layout. */
+  * {
+    @apply border-border;
+  }
+
+  /* Sin indicador de foco en ninguna parte (regla de diseño): ni outline del
+     navegador ni anillo. La guardia es scripts/check-no-focus.mjs. */
+  *:focus,
+  *:focus-visible {
+    outline: none;
+  }
+
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background: hsl(var(--brand) / 0.3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

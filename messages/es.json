@@ -1,0 +1,103 @@
+{
+  "try": {
+    "meta": {
+      "title": "Haz tu primer video 3D gratis",
+      "description": "Pega un prompt en tu Claude o ChatGPT conectado a XonaStudio y obtén tu video 3D desde el celular."
+    },
+    "cta": "Pruébalo gratis",
+    "hero": {
+      "titleLine1": "Haz un video 3D",
+      "titleLine2": "como este,",
+      "titleAccent": "gratis",
+      "subtitle": "Desde el celular. Sin instalar nada. Tu IA lo hace por ti.",
+      "videoTitle": "Video de ejemplo",
+      "eyebrow": "Video 3D con IA"
+    },
+    "steps": {
+      "title": "Tres pasos",
+      "one": {
+        "title": "Elige tu IA",
+        "desc": "Usa Claude o ChatGPT, el que ya tengas."
+      },
+      "two": {
+        "title": "Conecta XonaStudio",
+        "desc": "Una sola vez: inicias sesión y das permiso."
+      },
+      "three": {
+        "title": "Pega el prompt",
+        "desc": "Pégalo en tu IA y espera tu video."
+      }
+    },
+    "prompt": {
+      "title": "Tu prompt",
+      "copy": "Copiar prompt",
+      "copied": "Copiado",
+      "openClaude": "Abrir Claude",
+      "openChatgpt": "Abrir ChatGPT",
+      "orChat": "O hazlo en el chat de XonaStudio",
+      "subtitle": "Cópialo y pégalo en tu IA. Eso es todo."
+    },
+    "gallery": {
+      "title": "Videos hechos así",
+      "subtitle": "Reels reales hechos con XonaStudio. Dale play.",
+      "prev": "Anterior",
+      "next": "Siguiente"
+    },
+    "tools": {
+      "title": "Todo desde el celular",
+      "desc": "Tu IA los usa por ti: le das un editor de video completo.",
+      "items": {
+        "image": "Generador de imágenes",
+        "video": "Generador de video",
+        "voice": "Generador de voz y música",
+        "editor": "Editor de video"
+      }
+    },
+    "faq": {
+      "title": "Preguntas frecuentes",
+      "items": [
+        {
+          "q": "¿Es gratis?",
+          "a": "Sí. Tu cuenta trae créditos de bienvenida para que pruebes."
+        },
+        {
+          "q": "¿Necesito instalar algo?",
+          "a": "No. Todo funciona desde el navegador o la app de tu IA."
+        },
+        {
+          "q": "¿Sirve desde el celular?",
+          "a": "Sí. Puedes hacerlo todo desde tu celular."
+        },
+        {
+          "q": "¿Funciona con ChatGPT gratis?",
+          "a": "Los conectores de ChatGPT pueden pedir un plan de pago. Con Claude o con el chat de XonaStudio no hace falta."
+        },
+        {
+          "q": "¿Puedo cambiar el video?",
+          "a": "Sí. Se lo pides a tu IA o lo editas tú en el editor."
+        }
+      ]
+    },
+    "player": {
+      "play": "Reproducir",
+      "replay": "Ver de nuevo",
+      "mute": "Silenciar",
+      "unmute": "Activar sonido",
+      "loading": "Cargando",
+      "pause": "Pausar",
+      "seek": "Posición del video",
+      "speed": "Velocidad",
+      "fullscreen": "Pantalla completa",
+      "exitFullscreen": "Salir de pantalla completa",
+      "volume": "Volumen"
+    },
+    "header": {
+      "badge": "Gratis"
+    },
+    "closing": {
+      "title": "Tu turno",
+      "desc": "Copia el prompt, pégalo y mira cómo tu IA hace el video.",
+      "cta": "Copiar mi prompt"
+    }
+  }
+}

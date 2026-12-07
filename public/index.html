@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content="0; url=/es/" />
+    <title>XonaStudio</title>
+    <script>
+      // Respaldo sin Netlify: elige el idioma del navegador y cae en español.
+      var l = (navigator.language || "es").slice(0, 2)
+      location.replace("/" + (l === "en" || l === "pt" ? l : "es") + "/")
+    </script>
+  </head>
+  <body></body>
+</html>
