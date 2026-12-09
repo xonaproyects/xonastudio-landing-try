@@ -5,16 +5,17 @@ import { useTranslations } from "next-intl"
 import { Maximize, Minimize, Pause, Play, RotateCcw, Volume2, VolumeX } from "lucide-react"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
 import { cn } from "@/lib/utils"
-import { TRY_VIDEO_ATTR, formatTime, pauseOtherVideos } from "./player-utils"
+import {
+  PROTECTED_VIDEO_PROPS,
+  TRY_VIDEO_ATTR,
+  formatTime,
+  fullscreenElement,
+  pauseOtherVideos,
+  toggleFullscreen as toggleBoxFullscreen,
+} from "./player-utils"
+import { Watermark } from "./watermark"
 
 const RATES = [1, 1.5, 2] as const
-
-type FullscreenDoc = Document & {
-  webkitFullscreenElement?: Element | null
-  webkitExitFullscreen?: () => void
-}
-type FullscreenEl = HTMLDivElement & { webkitRequestFullscreen?: () => void }
-type FullscreenVideo = HTMLVideoElement & { webkitEnterFullscreen?: () => void }
 
 function IconButton({
   label,
@@ -53,10 +54,13 @@ export function GalleryVideo({
   src,
   poster,
   title,
+  preload = "metadata",
 }: {
   src: string
   poster: string
   title: string
+  /** "none" for the carousel copies that are only there for the endless loop. */
+  preload?: "none" | "metadata"
 }) {
   const t = useTranslations("try.player")
   const box = useRef<HTMLDivElement>(null)
@@ -88,10 +92,7 @@ export function GalleryVideo({
   }, [playing, tick])
 
   useEffect(() => {
-    const onChange = () => {
-      const d = document as FullscreenDoc
-      setFullscreen((d.fullscreenElement ?? d.webkitFullscreenElement) === box.current)
-    }
+    const onChange = () => setFullscreen(fullscreenElement() === box.current)
     document.addEventListener("fullscreenchange", onChange)
     document.addEventListener("webkitfullscreenchange", onChange)
     return () => {
@@ -142,19 +143,7 @@ export function GalleryVideo({
   }
 
   function toggleFullscreen() {
-    const d = document as FullscreenDoc
-    const el = box.current as FullscreenEl | null
-    const v = video.current as FullscreenVideo | null
-    if (!el || !v) return
-    if (d.fullscreenElement ?? d.webkitFullscreenElement) {
-      void (d.exitFullscreen?.() ?? d.webkitExitFullscreen?.())
-    } else if (el.requestFullscreen) {
-      void el.requestFullscreen().catch(() => undefined)
-    } else if (el.webkitRequestFullscreen) {
-      el.webkitRequestFullscreen()
-    } else {
-      v.webkitEnterFullscreen?.() // iPhone: only the native player can go fullscreen
-    }
+    toggleBoxFullscreen(box.current, video.current)
   }
 
   function seekTo(clientX: number) {
@@ -188,8 +177,9 @@ export function GalleryVideo({
           title={title}
           aria-label={title}
           {...{ [TRY_VIDEO_ATTR]: "" }}
+          {...PROTECTED_VIDEO_PROPS}
           playsInline
-          preload="metadata"
+          preload={preload}
           className={cn("size-full", fullscreen ? "object-contain" : "object-cover")}
           onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
           onDurationChange={(e) => setDuration(e.currentTarget.duration)}
@@ -210,6 +200,8 @@ export function GalleryVideo({
             setPlaying(false)
           }}
         />
+
+        <Watermark />
 
         {waiting && started && (
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center">

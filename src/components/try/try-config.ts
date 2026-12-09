@@ -143,6 +143,14 @@ const ALL_GALLERY: GalleryItem[] = [
         src: render("dccd42aa-ef72-4106-b63f-66e4c01379ff"),
         poster: thumb("34b8176c-144a-4961-b9c0-57ecf4db1d94"),
       },
+      en: {
+        src: render("872562a9-e6da-4057-8d57-1050139fa299"),
+        poster: thumb("32d0aaa3-d883-4eb6-8657-49cd29a26eae"),
+      },
+      pt: {
+        src: render("425b11fc-7e6f-4cde-a5bc-1b8747eac9dc"),
+        poster: thumb("9b2d8d91-a188-43a7-9670-88ac90ee6e77"),
+      },
     },
   },
   {
@@ -158,6 +166,14 @@ const ALL_GALLERY: GalleryItem[] = [
         src: render("a4081b80-1a3e-4d3c-a3e7-14d6c023de5c"),
         poster: thumb("e7dba5ae-29f5-4334-8147-f88c0ebacf63"),
       },
+      en: {
+        src: render("41ee6ebe-488a-4668-815a-5876872f5cd9"),
+        poster: thumb("468d99f0-7dca-49c7-af43-e9c584471e9a"),
+      },
+      pt: {
+        src: render("c18bf01f-75e6-4d8c-90e0-f5d43e4f840f"),
+        poster: thumb("321718ce-7699-4b34-ae34-3da6e6daca3e"),
+      },
     },
   },
   {
@@ -166,6 +182,14 @@ const ALL_GALLERY: GalleryItem[] = [
       es: {
         src: render("301fbff3-6ba1-4945-9bf7-e3ff2f6d859b"),
         poster: thumb("d2c18d8d-88e5-4761-a7a4-d8b49ca24b3e"),
+      },
+      en: {
+        src: render("73b6595b-b5e7-4833-9a19-5db211a7ae47"),
+        poster: thumb("3b46d372-7d68-4a22-893e-b412f086dea6"),
+      },
+      pt: {
+        src: render("69bf8acf-1985-40db-9a8d-60b9facda2d2"),
+        poster: thumb("f7e6902e-d3f4-46bc-a55a-f5290c0028db"),
       },
     },
   },

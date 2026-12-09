@@ -2,6 +2,19 @@
 
 Formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/), versionado [SemVer](https://semver.org/lang/es/).
 
+## [0.4.0] - 2026-12-09
+
+### Added
+
+- Video principal: pantalla completa. Un toque lo reproduce con sonido; mientras corre no hay controles, otro toque muestra pausa, silencio y pantalla completa un momento.
+- Galería infinita hacia los dos lados.
+- Marca "XonaStudio" sobre los videos (también en pantalla completa), sin opción de descarga, picture-in-picture ni menú del botón derecho.
+- Medidor, cajita y carburador en inglés y portugués en la galería.
+
+### Removed
+
+- El botón fijo de silencio arriba a la derecha del video principal.
+
 ## [0.3.0] - 2026-12-09
 
 ### Added
