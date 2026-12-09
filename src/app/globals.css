@@ -40,7 +40,9 @@
   }
 }
 
-/* Oculta el cartel "Powered by Netlify" que inyecta Netlify en el plan gratis. */
+/* Oculta el cartel "Powered by Netlify" que inyecta Netlify en el plan gratis.
+   El botón vive dentro de un iframe propio: se oculta el iframe, no el botón. */
+#nl-badge-frame,
 button#nl-badge {
   display: none !important;
 }
