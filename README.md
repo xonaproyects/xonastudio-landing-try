@@ -19,7 +19,10 @@ Gestor de paquetes: **npm**. Node 20 (`.nvmrc`).
 ## Deploy en Netlify
 
 1. Importar el repo `xonaproyects/xonastudio-landing-try` en Netlify (ramas: `production` es lo público).
-2. La config está en `netlify.toml`: build `npm run build`, publish `out`, Node 20. No hacen falta variables de entorno.
+2. La config está en `netlify.toml`: build `npm run build`, publish `out`, Node 20.
+   Un sitio por idioma desde el mismo repo: cada sitio lleva la variable `LANDING_LOCALE`
+   (`es`, `en` o `pt`) y su raíz abre siempre ese idioma (`scripts/locale-root.mjs`, post-build).
+   Sin la variable, la raíz elige por idioma del navegador.
 3. `public/_redirects` manda `/` a `/en/`, `/pt/` o `/es/` según el idioma del navegador (español por defecto).
    Lleva `!` (forzado) porque `public/index.html` existe como respaldo sin Netlify y, sin `!`, el archivo ganaría.
 

@@ -2,6 +2,16 @@
 
 Formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/), versionado [SemVer](https://semver.org/lang/es/).
 
+## [0.2.0] - 2026-12-09
+
+### Added
+
+- Variable `LANDING_LOCALE` (`es`, `en`, `pt`): el sitio abre siempre ese idioma en la raíz. Permite un sitio de Netlify por cuenta desde el mismo repo.
+
+### Fixed
+
+- Se oculta el cartel "Powered by Netlify", que tapaba el botón principal en el celular.
+
 ## [0.1.0] - 2026-12-07
 
 ### Added

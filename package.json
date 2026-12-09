@@ -1,11 +1,11 @@
 {
   "name": "xonastudio-landing-try",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "next dev -p 3010",
-    "build": "next build",
+    "build": "next build && node scripts/locale-root.mjs",
     "start": "npx serve out -p 3010",
     "lint": "node scripts/check-no-focus.mjs && next lint",
     "check:focus": "node scripts/check-no-focus.mjs",
