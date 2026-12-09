@@ -2,11 +2,29 @@
 
 export type TryLocale = "en" | "es" | "pt"
 
+export type LocalizedVideo = { src: string; poster: string }
+
+/**
+ * A video per language. Spanish is required; a language left out shows the
+ * Spanish one until its version exists (fill it in here).
+ */
+export type VideoByLocale = { es: LocalizedVideo } & Partial<
+  Record<Exclude<TryLocale, "es">, LocalizedVideo>
+>
+
+/** The video of `locale`, or the Spanish one when that language has none yet. */
+export function videoFor(video: VideoByLocale, locale: TryLocale): LocalizedVideo {
+  return video[locale] ?? video.es
+}
+
 /** Main hero video (9:16). */
-export const HERO_VIDEO_SRC =
-  "https://api.xonastudio.app/files/renders/d7081097-fb0c-4ec6-aca1-d7f67c103886/ef29f867-f398-4d39-a2e5-830ccf4ca3da-a1.mp4"
-export const HERO_VIDEO_POSTER =
-  "https://api.xonastudio.app/files/d7081097-fb0c-4ec6-aca1-d7f67c103886/2c1663d5-7bdb-4dfa-ab82-738a3b076efc.thumb.jpg"
+export const HERO_VIDEO: VideoByLocale = {
+  es: {
+    src: "https://api.xonastudio.app/files/renders/d7081097-fb0c-4ec6-aca1-d7f67c103886/ef29f867-f398-4d39-a2e5-830ccf4ca3da-a1.mp4",
+    poster:
+      "https://api.xonastudio.app/files/d7081097-fb0c-4ec6-aca1-d7f67c103886/2c1663d5-7bdb-4dfa-ab82-738a3b076efc.thumb.jpg",
+  },
+}
 
 /** Referral code appended as ?ref= to the XonaStudio chat link. Empty = no param. */
 export const REF_CODE = ""
@@ -74,8 +92,7 @@ Como trabalhar:
 
 export type GalleryItem = {
   title: Record<TryLocale, string>
-  src: string
-  poster: string
+  video: VideoByLocale
 }
 
 /** Placeholder src of a gallery item that is not ready yet: empty = hidden. Fill it in here. */
@@ -90,13 +107,21 @@ const thumb = (id: string) => `${FILES}/${WS}/${id}.thumb.jpg`
 const ALL_GALLERY: GalleryItem[] = [
   {
     title: { es: "Tostadora", en: "Toaster", pt: "Torradeira" },
-    src: render("f28d747d-759e-47c2-9840-24caef3789e2"),
-    poster: thumb("ecdd5b56-1f29-4201-930a-9078f89231cf"),
+    video: {
+      es: {
+        src: render("f28d747d-759e-47c2-9840-24caef3789e2"),
+        poster: thumb("ecdd5b56-1f29-4201-930a-9078f89231cf"),
+      },
+    },
   },
   {
     title: { es: "Rompehielos nuclear", en: "Nuclear icebreaker", pt: "Quebra-gelo nuclear" },
-    src: render("8b95834a-f5c2-4b0b-b289-4caaf8d86792"),
-    poster: thumb("de5a2dcd-3daf-4c18-b134-9c7b07701a4f"),
+    video: {
+      es: {
+        src: render("8b95834a-f5c2-4b0b-b289-4caaf8d86792"),
+        poster: thumb("de5a2dcd-3daf-4c18-b134-9c7b07701a4f"),
+      },
+    },
   },
   {
     title: {
@@ -104,30 +129,47 @@ const ALL_GALLERY: GalleryItem[] = [
       en: "How the internet works",
       pt: "Como a internet funciona",
     },
-    src: render("8d15588e-1efa-42bb-8a14-e3270114b7ce"),
-    poster: thumb("d4ab1120-dc35-409a-b463-c878a8ca3a62"),
+    video: {
+      es: {
+        src: render("8d15588e-1efa-42bb-8a14-e3270114b7ce"),
+        poster: thumb("d4ab1120-dc35-409a-b463-c878a8ca3a62"),
+      },
+    },
   },
   {
     title: { es: "Carburador", en: "Carburetor", pt: "Carburador" },
-    src: render("dccd42aa-ef72-4106-b63f-66e4c01379ff"),
-    poster: thumb("34b8176c-144a-4961-b9c0-57ecf4db1d94"),
+    video: {
+      es: {
+        src: render("dccd42aa-ef72-4106-b63f-66e4c01379ff"),
+        poster: thumb("34b8176c-144a-4961-b9c0-57ecf4db1d94"),
+      },
+    },
   },
   {
     title: { es: "Máquina de cortar pelo", en: "Hair clipper", pt: "Máquina de cortar cabelo" },
-    src: PENDING_MAGIC_CLIP,
-    poster: thumb("6b503878-360c-4c0d-ab22-ad83d1cde4ae"),
+    video: {
+      es: { src: PENDING_MAGIC_CLIP, poster: thumb("6b503878-360c-4c0d-ab22-ad83d1cde4ae") },
+    },
   },
   {
     title: { es: "Cajita de música", en: "Music box", pt: "Caixinha de música" },
-    src: render("a4081b80-1a3e-4d3c-a3e7-14d6c023de5c"),
-    poster: thumb("e7dba5ae-29f5-4334-8147-f88c0ebacf63"),
+    video: {
+      es: {
+        src: render("a4081b80-1a3e-4d3c-a3e7-14d6c023de5c"),
+        poster: thumb("e7dba5ae-29f5-4334-8147-f88c0ebacf63"),
+      },
+    },
   },
   {
     title: { es: "Medidor láser", en: "Laser meter", pt: "Medidor a laser" },
-    src: render("301fbff3-6ba1-4945-9bf7-e3ff2f6d859b"),
-    poster: thumb("d2c18d8d-88e5-4761-a7a4-d8b49ca24b3e"),
+    video: {
+      es: {
+        src: render("301fbff3-6ba1-4945-9bf7-e3ff2f6d859b"),
+        poster: thumb("d2c18d8d-88e5-4761-a7a4-d8b49ca24b3e"),
+      },
+    },
   },
 ]
 
-/** Gallery "Videos made like this". Items without src are hidden until it is filled in. */
-export const GALLERY: GalleryItem[] = ALL_GALLERY.filter((item) => item.src !== "")
+/** Gallery "Videos made like this". Items without a Spanish src are hidden until it is filled in. */
+export const GALLERY: GalleryItem[] = ALL_GALLERY.filter((item) => item.video.es.src !== "")

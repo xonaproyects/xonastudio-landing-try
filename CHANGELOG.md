@@ -2,6 +2,17 @@
 
 Formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/), versionado [SemVer](https://semver.org/lang/es/).
 
+## [0.3.0] - 2026-12-09
+
+### Added
+
+- Selector de idioma (ES · EN · PT) en el encabezado.
+- Videos por idioma: el principal y los de la galería llevan una versión por idioma (`videoFor`); mientras falte una, se muestra la de español.
+
+### Removed
+
+- La variable `LANDING_LOCALE` de la 0.2.0: ya no hace falta ninguna variable de entorno.
+
 ## [0.2.0] - 2026-12-09
 
 ### Added

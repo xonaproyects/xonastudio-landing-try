@@ -1,6 +1,6 @@
 import { useLocale, useTranslations } from "next-intl"
 import { Clapperboard, Image as ImageIcon, Mic2, Video } from "lucide-react"
-import { GALLERY, HERO_VIDEO_POSTER, HERO_VIDEO_SRC, type TryLocale } from "./try-config"
+import { GALLERY, HERO_VIDEO, videoFor, type TryLocale } from "./try-config"
 import { GalleryCarousel } from "./gallery-carousel"
 import { ScrollToPromptButton, ScrollToPromptLight } from "./sticky-cta"
 import { VideoPlayer } from "./video-player"
@@ -23,7 +23,11 @@ export function Grain() {
 export function TryHero() {
   const t = useTranslations("try.hero")
   const locale = useLocale() as TryLocale
-  const side = GALLERY.slice(1, 3)
+  const side = GALLERY.slice(1, 3).map((item) => ({
+    ...videoFor(item.video, locale),
+    title: item.title,
+  }))
+  const hero = videoFor(HERO_VIDEO, locale)
   return (
     <section className="relative mx-auto max-w-[1200px] px-5 pb-12 pt-8 lg:px-8 lg:pb-24 lg:pt-16">
       <div className="relative grid items-center gap-y-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-x-12">
@@ -69,8 +73,8 @@ export function TryHero() {
             />
           ))}
           <VideoPlayer
-            src={HERO_VIDEO_SRC}
-            poster={HERO_VIDEO_POSTER}
+            src={hero.src}
+            poster={hero.poster}
             title={t("videoTitle")}
             className="relative max-w-[290px] sm:max-w-[330px] lg:max-h-[78vh] lg:max-w-[380px]"
           />
@@ -121,12 +125,15 @@ export function TrySteps() {
 export function TryGallery() {
   const t = useTranslations("try.gallery")
   const locale = useLocale() as TryLocale
-  const items = GALLERY.map((item) => ({
-    key: item.src,
-    src: item.src,
-    poster: item.poster,
-    title: item.title[locale] ?? item.title.en,
-  }))
+  const items = GALLERY.map((item) => {
+    const video = videoFor(item.video, locale)
+    return {
+      key: video.src,
+      src: video.src,
+      poster: video.poster,
+      title: item.title[locale] ?? item.title.en,
+    }
+  })
   return (
     <section className="relative z-10 overflow-hidden bg-try-ink py-14 text-white lg:py-24">
       <div
