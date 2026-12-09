@@ -39,3 +39,8 @@
     scroll-behavior: auto;
   }
 }
+
+/* Oculta el cartel "Powered by Netlify" que inyecta Netlify en el plan gratis. */
+button#nl-badge {
+  display: none !important;
+}
