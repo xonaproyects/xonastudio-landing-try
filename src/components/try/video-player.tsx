@@ -125,7 +125,7 @@ export function VideoPlayer({
         "relative mx-auto aspect-[9/16] w-full cursor-pointer select-none overflow-hidden bg-try-ink",
         fullscreen
           ? "max-h-none max-w-none rounded-none"
-          : "rounded-[2rem] shadow-[0_30px_80px_-20px_rgba(21,16,31,0.55)] ring-[6px] ring-inset ring-try-ink",
+          : "rounded-[14px] shadow-[0_30px_80px_-20px_rgba(21,16,31,0.55)] ring-[6px] ring-inset ring-try-ink",
         !fullscreen && className,
       )}
     >
@@ -139,10 +139,7 @@ export function VideoPlayer({
         {...PROTECTED_VIDEO_PROPS}
         playsInline
         preload="metadata"
-        className={cn(
-          "size-full",
-          fullscreen ? "object-contain" : "rounded-[1.65rem] object-cover",
-        )}
+        className={cn("size-full", fullscreen ? "object-contain" : "rounded-[10px] object-cover")}
         onPlay={() => {
           pauseOtherVideos(video.current)
           setPlaying(true)

@@ -167,7 +167,7 @@ export function GalleryVideo({
         onClick={toggle}
         className={cn(
           "group/player relative aspect-[9/16] w-full cursor-pointer select-none overflow-hidden bg-try-ink",
-          fullscreen ? "rounded-none" : "rounded-3xl",
+          fullscreen ? "rounded-none" : "rounded-[14px]",
         )}
       >
         <video
