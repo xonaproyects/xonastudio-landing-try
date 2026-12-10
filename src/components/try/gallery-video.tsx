@@ -13,7 +13,6 @@ import {
   pauseOtherVideos,
   toggleFullscreen as toggleBoxFullscreen,
 } from "./player-utils"
-import { Watermark } from "./watermark"
 
 const RATES = [1, 1.5, 2] as const
 
@@ -200,8 +199,6 @@ export function GalleryVideo({
             setPlaying(false)
           }}
         />
-
-        <Watermark />
 
         {waiting && started && (
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center">

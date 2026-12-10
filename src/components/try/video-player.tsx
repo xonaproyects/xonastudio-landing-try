@@ -11,7 +11,6 @@ import {
   pauseOtherVideos,
   toggleFullscreen,
 } from "./player-utils"
-import { Watermark } from "./watermark"
 
 /** How long the controls stay on screen after a tap while the video plays. */
 const HIDE_AFTER_MS = 2500
@@ -162,8 +161,6 @@ export function VideoPlayer({
           onEnded?.()
         }}
       />
-
-      <Watermark />
 
       {waiting && started && !ended && (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center">

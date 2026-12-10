@@ -2,6 +2,12 @@
 
 Formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/), versionado [SemVer](https://semver.org/lang/es/).
 
+## [0.5.1] - 2026-12-09
+
+### Removed
+
+- Marca "XonaStudio" sobre los videos.
+
 ## [0.5.0] - 2026-12-09
 
 ### Changed
