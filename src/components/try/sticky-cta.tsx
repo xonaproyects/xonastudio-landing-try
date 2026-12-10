@@ -11,7 +11,14 @@ import { copyText, scrollToPrompt, useTryFlow } from "./try-flow"
  * El botón principal cambia con el paso: bloqueado (mirá el video) → "Empezar gratis" (abre el
  * prompt) → "Copiar prompt" → "Abrir XonaStudio" (registro con el link de referido).
  */
-export function FlowCta({ className }: { className?: string }) {
+export function FlowCta({
+  className,
+  lockedOnly = false,
+}: {
+  className?: string
+  /** Solo el aviso de "mirá el video": el botón lo pone la barra fija (celular). */
+  lockedOnly?: boolean
+}) {
   const t = useTranslations("try")
   const locale = useLocale() as TryLocale
   const { stage, advance } = useTryFlow()
@@ -29,6 +36,8 @@ export function FlowCta({ className }: { className?: string }) {
       </p>
     )
   }
+
+  if (lockedOnly) return null
 
   if (stage === "unlocked") {
     return (

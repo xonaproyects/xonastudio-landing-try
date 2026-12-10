@@ -72,8 +72,8 @@ export function TryHero() {
             title={t("videoTitle")}
             className="relative max-w-[290px] sm:max-w-[330px] lg:max-h-[78vh] lg:max-w-[380px]"
           />
-          <div className="relative mt-5 flex justify-center lg:hidden">
-            <FlowCta />
+          <div className="relative mt-5 flex justify-center empty:hidden lg:hidden">
+            <FlowCta lockedOnly />
           </div>
         </div>
       </div>
