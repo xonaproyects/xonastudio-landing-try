@@ -2,6 +2,12 @@
 
 Formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/), versionado [SemVer](https://semver.org/lang/es/).
 
+## [0.5.4] - 2026-12-09
+
+### Fixed
+
+- En computadora el video queda centrado respecto de toda la pantalla (el selector de idioma flota arriba).
+
 ## [0.5.3] - 2026-12-09
 
 ### Fixed

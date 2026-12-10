@@ -48,7 +48,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     <TryFlowProvider>
       <div className="relative min-h-screen overflow-x-clip bg-try-paper pb-24 text-try-ink lg:pb-0">
         <Grain />
-        <header className="relative z-10 mx-auto flex max-w-[1200px] items-center justify-end px-5 pt-5 lg:px-8">
+        <header className="relative z-20 mx-auto flex max-w-[1200px] items-center justify-end px-5 pt-5 lg:absolute lg:inset-x-0 lg:top-0 lg:px-8">
           <LanguageSwitcher current={locale as TryLocale} />
         </header>
         <main className="relative z-10">

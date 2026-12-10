@@ -29,7 +29,7 @@ export function TryHero() {
   }))
   const hero = videoFor(HERO_VIDEO, locale)
   return (
-    <section className="relative mx-auto max-w-[1200px] px-5 pb-12 pt-8 lg:flex lg:min-h-[calc(100svh-4rem)] lg:items-center lg:px-8 lg:py-8">
+    <section className="relative mx-auto max-w-[1200px] px-5 pb-12 pt-8 lg:flex lg:min-h-svh lg:items-center lg:px-8 lg:py-20">
       <div className="relative grid w-full items-center gap-y-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-x-12">
         <div className="text-center lg:text-left">
           <h1 className="text-[2.85rem] font-extrabold leading-[0.98] tracking-[-0.035em] sm:text-6xl lg:text-6xl xl:text-[4.6rem]">
