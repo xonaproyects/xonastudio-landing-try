@@ -24,6 +24,16 @@ export const HERO_VIDEO: VideoByLocale = {
     poster:
       "https://api.xonastudio.app/files/d7081097-fb0c-4ec6-aca1-d7f67c103886/2c1663d5-7bdb-4dfa-ab82-738a3b076efc.thumb.jpg",
   },
+  en: {
+    src: "https://api.xonastudio.app/files/renders/d7081097-fb0c-4ec6-aca1-d7f67c103886/25c9a8c5-d553-40bb-8ece-867485c425e3-a1.mp4",
+    poster:
+      "https://api.xonastudio.app/files/d7081097-fb0c-4ec6-aca1-d7f67c103886/80c4f901-cc86-47f8-9413-f19a466c4b34.thumb.jpg",
+  },
+  pt: {
+    src: "https://api.xonastudio.app/files/renders/d7081097-fb0c-4ec6-aca1-d7f67c103886/14604ee4-1450-4a52-958f-039dd383215a-a1.mp4",
+    poster:
+      "https://api.xonastudio.app/files/d7081097-fb0c-4ec6-aca1-d7f67c103886/32eda0d1-0a03-4ce2-9d3a-a84e82f0718f.thumb.jpg",
+  },
 }
 
 /** Referral code appended as ?ref= to the XonaStudio chat link. Empty = no param. */
