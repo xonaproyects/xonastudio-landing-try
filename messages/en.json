@@ -4,28 +4,26 @@
       "title": "Make your first 3D video for free",
       "description": "Paste a prompt into your Claude or ChatGPT connected to XonaStudio and get your 3D video from your phone."
     },
-    "cta": "Try it free",
+    "cta": "Start free",
     "hero": {
       "titleLine1": "Make a 3D video",
       "titleLine2": "like this,",
       "titleAccent": "free",
-      "subtitle": "From your phone. Nothing to install. Your AI does it for you.",
-      "videoTitle": "Example video",
-      "eyebrow": "3D video with AI"
+      "videoTitle": "Example video"
     },
     "steps": {
       "title": "Three steps",
       "one": {
-        "title": "Pick your AI",
-        "desc": "Use Claude or ChatGPT, whichever you already have."
+        "title": "Copy the prompt",
+        "desc": "The one above: it already has everything it needs."
       },
       "two": {
-        "title": "Connect XonaStudio",
-        "desc": "Just once: sign in and grant access."
+        "title": "Open XonaStudio",
+        "desc": "Sign up free in a minute."
       },
       "three": {
-        "title": "Paste the prompt",
-        "desc": "Paste it into your AI and wait for your video."
+        "title": "Paste it and wait",
+        "desc": "In the XonaStudio chat, or in your connected Claude or ChatGPT."
       }
     },
     "prompt": {
@@ -34,8 +32,12 @@
       "copied": "Copied",
       "openClaude": "Open Claude",
       "openChatgpt": "Open ChatGPT",
-      "orChat": "Or do it in the XonaStudio chat",
-      "subtitle": "Copy it and paste it into your AI. That is all."
+      "subtitle": "Copy it, open XonaStudio and paste it in the chat.",
+      "openHint": "Sign up free and get credits to try it.",
+      "aiTitle": "Prefer your own Claude or ChatGPT?",
+      "aiDesc": "Add XonaStudio as a connector with this URL and paste the prompt there.",
+      "copyMcp": "Copy MCP URL",
+      "mcpCopied": "URL copied"
     },
     "gallery": {
       "title": "Videos made like this",
@@ -91,13 +93,12 @@
       "exitFullscreen": "Exit full screen",
       "volume": "Volume"
     },
-    "header": {
-      "badge": "Free"
-    },
     "closing": {
       "title": "Your turn",
       "desc": "Copy the prompt, paste it and watch your AI make the video.",
-      "cta": "Copy my prompt"
-    }
+      "cta": "Go to the prompt"
+    },
+    "open": "Open XonaStudio",
+    "locked": "Watch the full video to unlock the steps"
   }
 }

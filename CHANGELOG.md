@@ -2,6 +2,22 @@
 
 Formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/), versionado [SemVer](https://semver.org/lang/es/).
 
+## [0.5.0] - 2026-12-09
+
+### Changed
+
+- La página va por pasos: primero se mira el video entero; al terminar aparece "Empezar gratis", que abre el prompt; copiado el prompt, el botón pasa a "Abrir XonaStudio". El paso alcanzado queda guardado en el navegador.
+- "Abrir XonaStudio" lleva al registro con link de referido.
+- Pasos: copiar el prompt, abrir XonaStudio, pegarlo.
+
+### Added
+
+- Botón "Copiar URL del MCP" para conectar XonaStudio en Claude o ChatGPT.
+
+### Removed
+
+- Marca y etiqueta "Gratis" del encabezado, etiqueta "Video 3D con IA" y bajada del título.
+
 ## [0.4.2] - 2026-12-09
 
 ### Added

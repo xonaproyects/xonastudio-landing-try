@@ -26,11 +26,14 @@ export function VideoPlayer({
   poster,
   title,
   className,
+  onEnded,
 }: {
   src: string
   poster: string
   title: string
   className?: string
+  /** Se llama cuando el video llega al final. */
+  onEnded?: () => void
 }) {
   const t = useTranslations("try.player")
   const box = useRef<HTMLDivElement>(null)
@@ -156,6 +159,7 @@ export function VideoPlayer({
           setEnded(true)
           setPlaying(false)
           hideControls()
+          onEnded?.()
         }}
       />
 

@@ -36,11 +36,11 @@ export const HERO_VIDEO: VideoByLocale = {
   },
 }
 
-/** Referral code appended as ?ref= to the XonaStudio chat link. Empty = no param. */
-export const REF_CODE = ""
+/** Where "Abrir XonaStudio" goes: sign-up with the referral link of the account. */
+export const OPEN_URL = "https://create.xonastudio.app/r/32YJYKQ4"
 
-/** Sign-up link of the XonaStudio app (production). Same value the web resolves today. */
-export const SIGNUP_URL = "https://create.xonastudio.app/signup"
+/** URL of the XonaStudio MCP to add as a connector in Claude or ChatGPT. */
+export const MCP_URL = "https://api.xonastudio.app/mcp"
 
 export const CLAUDE_URL = "https://claude.ai/new"
 export const CHATGPT_URL = "https://chatgpt.com/"

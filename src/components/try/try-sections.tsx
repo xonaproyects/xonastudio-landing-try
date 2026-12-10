@@ -2,8 +2,8 @@ import { useLocale, useTranslations } from "next-intl"
 import { Clapperboard, Image as ImageIcon, Mic2, Video } from "lucide-react"
 import { GALLERY, HERO_VIDEO, videoFor, type TryLocale } from "./try-config"
 import { GalleryCarousel } from "./gallery-carousel"
-import { ScrollToPromptButton, ScrollToPromptLight } from "./sticky-cta"
-import { VideoPlayer } from "./video-player"
+import { FlowCta, ScrollToPromptLight } from "./sticky-cta"
+import { HeroPlayer } from "./hero-player"
 
 const NOISE =
   "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E\")"
@@ -32,10 +32,7 @@ export function TryHero() {
     <section className="relative mx-auto max-w-[1200px] px-5 pb-12 pt-8 lg:px-8 lg:pb-24 lg:pt-16">
       <div className="relative grid items-center gap-y-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-x-12">
         <div className="text-center lg:text-left">
-          <span className="inline-flex h-7 items-center rounded-full border border-try-ink/20 px-3 text-xs font-semibold uppercase tracking-[0.14em]">
-            {t("eyebrow")}
-          </span>
-          <h1 className="mt-5 text-[2.85rem] font-extrabold leading-[0.98] tracking-[-0.035em] sm:text-6xl lg:text-6xl xl:text-[4.6rem]">
+          <h1 className="text-[2.85rem] font-extrabold leading-[0.98] tracking-[-0.035em] sm:text-6xl lg:text-6xl xl:text-[4.6rem]">
             {t("titleLine1")}
             <br />
             {t("titleLine2")}{" "}
@@ -43,11 +40,8 @@ export function TryHero() {
               {t("titleAccent")}
             </span>
           </h1>
-          <p className="mx-auto mt-6 max-w-sm text-lg leading-snug text-try-ink/70 lg:mx-0 lg:max-w-md lg:text-xl">
-            {t("subtitle")}
-          </p>
           <div className="mt-8 hidden lg:block">
-            <ScrollToPromptButton />
+            <FlowCta />
           </div>
         </div>
 
@@ -72,12 +66,15 @@ export function TryHero() {
               title={item.title[locale]}
             />
           ))}
-          <VideoPlayer
+          <HeroPlayer
             src={hero.src}
             poster={hero.poster}
             title={t("videoTitle")}
             className="relative max-w-[290px] sm:max-w-[330px] lg:max-h-[78vh] lg:max-w-[380px]"
           />
+          <div className="relative mt-5 flex justify-center lg:hidden">
+            <FlowCta />
+          </div>
         </div>
       </div>
     </section>
@@ -101,7 +98,7 @@ export function TrySteps() {
             <div className="min-w-0 lg:mt-6">
               <h3 className="text-xl font-bold tracking-tight">{st(`${key}.title`)}</h3>
               <p className="mt-1.5 text-try-ink/70">{st(`${key}.desc`)}</p>
-              {key === "one" && (
+              {key === "three" && (
                 <div className="mt-3 flex gap-2">
                   {(["Claude", "ChatGPT"] as const).map((name) => (
                     <span

@@ -4,28 +4,26 @@
       "title": "Faça seu primeiro vídeo 3D de graça",
       "description": "Cole um prompt no seu Claude ou ChatGPT conectado ao XonaStudio e receba seu vídeo 3D pelo celular."
     },
-    "cta": "Experimente grátis",
+    "cta": "Começar grátis",
     "hero": {
       "titleLine1": "Faça um vídeo 3D",
       "titleLine2": "como este,",
       "titleAccent": "grátis",
-      "subtitle": "Pelo celular. Sem instalar nada. Sua IA faz por você.",
-      "videoTitle": "Vídeo de exemplo",
-      "eyebrow": "Vídeo 3D com IA"
+      "videoTitle": "Vídeo de exemplo"
     },
     "steps": {
       "title": "Três passos",
       "one": {
-        "title": "Escolha sua IA",
-        "desc": "Use o Claude ou o ChatGPT, o que você já tiver."
+        "title": "Copie o prompt",
+        "desc": "É o de cima: já traz tudo o que precisa."
       },
       "two": {
-        "title": "Conecte o XonaStudio",
-        "desc": "Só uma vez: você entra e dá permissão."
+        "title": "Abra o XonaStudio",
+        "desc": "Cadastro grátis em um minuto."
       },
       "three": {
-        "title": "Cole o prompt",
-        "desc": "Cole na sua IA e espere seu vídeo."
+        "title": "Cole e espere",
+        "desc": "No chat do XonaStudio, ou no seu Claude ou ChatGPT conectado."
       }
     },
     "prompt": {
@@ -34,8 +32,12 @@
       "copied": "Copiado",
       "openClaude": "Abrir Claude",
       "openChatgpt": "Abrir ChatGPT",
-      "orChat": "Ou faça no chat do XonaStudio",
-      "subtitle": "Copie e cole na sua IA. É só isso."
+      "subtitle": "Copie, abra o XonaStudio e cole no chat.",
+      "openHint": "Você se cadastra grátis e ganha créditos para testar.",
+      "aiTitle": "Prefere usar seu Claude ou ChatGPT?",
+      "aiDesc": "Adicione o XonaStudio como conector com esta URL e cole o prompt lá.",
+      "copyMcp": "Copiar URL do MCP",
+      "mcpCopied": "URL copiada"
     },
     "gallery": {
       "title": "Vídeos feitos assim",
@@ -91,13 +93,12 @@
       "exitFullscreen": "Sair da tela cheia",
       "volume": "Volume"
     },
-    "header": {
-      "badge": "Grátis"
-    },
     "closing": {
       "title": "Sua vez",
       "desc": "Copie o prompt, cole e veja sua IA fazer o vídeo.",
-      "cta": "Copiar meu prompt"
-    }
+      "cta": "Ir para o prompt"
+    },
+    "open": "Abrir XonaStudio",
+    "locked": "Assista ao vídeo inteiro para desbloquear o passo a passo"
   }
 }
