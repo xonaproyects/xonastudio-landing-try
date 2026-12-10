@@ -2,6 +2,12 @@
 
 Formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/), versionado [SemVer](https://semver.org/lang/es/).
 
+## [0.5.3] - 2026-12-09
+
+### Fixed
+
+- En computadora, título y video quedan centrados en la pantalla.
+
 ## [0.5.2] - 2026-12-09
 
 ### Fixed
